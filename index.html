@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Click Rush - Jogo Rápido</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ÁREA DO ADSENSE (TOPO) -->
+    <!-- SUBSTITUA depois pelo código real do AdSense -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=SEU_CLIENT_ID"
+     crossorigin="anonymous"></script> -->
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .ad {
+            width: 100%;
+            max-width: 728px;
+            height: 90px;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .game {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: 24px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #22c55e;
+            color: black;
+            margin-top: 20px;
+        }
+
+        button:disabled {
+            background: #64748b;
+            cursor: not-allowed;
+        }
+
+        .score {
+            font-size: 28px;
+            margin-top: 20px;
+        }
+
+        .timer {
+            font-size: 20px;
+            margin-top: 10px;
+            color: #facc15;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ANÚNCIO TOPO -->
+    <div class="ad">Anúncio</div>
+
+    <div class="game">
+        <h1>Click Rush</h1>
+        <p>Clique o máximo que conseguir em 10 segundos</p>
+
+        <button id="clickBtn" disabled>Clique!</button>
+
+        <div class="score">Pontos: <span id="score">0</span></div>
+        <div class="timer">Tempo: <span id="time">10</span>s</div>
+
+        <button id="startBtn">Começar</button>
+    </div>
+
+    <!-- ANÚNCIO RODAPÉ -->
+    <div class="ad">Anúncio</div>
+
+<script>
+    let score = 0;
+    let time = 10;
+    let playing = false;
+    let timerInterval;
+
+    const scoreEl = document.getElementById("score");
+    const timeEl = document.getElementById("time");
+    const clickBtn = document.getElementById("clickBtn");
+    const startBtn = document.getElementById("startBtn");
+
+    clickBtn.onclick = () => {
+        if (playing) {
+            score++;
+            scoreEl.textContent = score;
+        }
+    };
+
+    startBtn.onclick = () => {
+        score = 0;
+        time = 10;
+        playing = true;
+
+        scoreEl.textContent = score;
+        timeEl.textContent = time;
+        clickBtn.disabled = false;
+        startBtn.disabled = true;
+
+        timerInterval = setInterval(() => {
+            time--;
+            timeEl.textContent = time;
+
+            if (time <= 0) {
+                clearInterval(timerInterval);
+                playing = false;
+                clickBtn.disabled = true;
+                startBtn.disabled = false;
+                alert("Tempo acabou! Sua pontuação: " + score);
+            }
+        }, 1000);
+    };
+</script>
+
+</body>
+</html>
